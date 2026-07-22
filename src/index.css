@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+/* Tailwind v4: enable class-based dark mode (toggled via .dark on <html>) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Primary accent: dark navy (#1F3864) */
+  --color-navy-50: #eef2f8;
+  --color-navy-100: #d4dfef;
+  --color-navy-200: #a9bfdf;
+  --color-navy-300: #7d9fcf;
+  --color-navy-400: #527fbf;
+  --color-navy-500: #34619f;
+  --color-navy-600: #294d7f;
+  --color-navy-700: #1F3864;
+  --color-navy-800: #182a4c;
+  --color-navy-900: #101c34;
+  --color-navy-950: #080e1a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  @apply bg-white text-navy-900 dark:bg-navy-950 dark:text-white transition-colors duration-300;
+}
+
+::selection {
+  background-color: var(--color-navy-700);
+  color: white;
+}
